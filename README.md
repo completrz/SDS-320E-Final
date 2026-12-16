@@ -58,6 +58,7 @@ A multiple linear regression model was fit in R with active round duration as th
 | Winning side (T) | 13.722 | 2.860 | 4.797 | < 0.0001 |
 
 Model df: (2, 356) · Adjusted R²: 0.2386
+![Active round duration by opening-kill timing and winning side, with fitted regression lines for CT and T](images/model-plot.png)
 
 **Findings**
 
