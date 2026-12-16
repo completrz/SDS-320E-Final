@@ -2,8 +2,6 @@
 
 An exploratory statistical analysis of professional Counter-Strike 2 (CS2) matches, investigating how round duration is associated with the timing of the opening kill and the winning side.
 
-**Status:** Completed (Fall 2026)
-
 ## Research Questions
 
 1. How is active round duration associated with the timing of the opening kill?
