@@ -2,6 +2,8 @@
 
 An exploratory statistical analysis of professional Counter-Strike 2 (CS2) matches, investigating how round duration is associated with the timing of the opening kill and the winning side.
 
+**Status:** Completed (Fall 2026)
+
 ## Research Questions
 
 1. How is active round duration associated with the timing of the opening kill?
@@ -45,17 +47,33 @@ Descriptive analysis includes:
 - A bar chart of winning-side frequencies.
 - Side-by-side boxplots comparing active round duration by winning side.
 
-## Project Timeline
+## Model Analysis
 
-![Project timeline progress](timeline/assets/project-progress.svg)
+A multiple linear regression model was fit in R with active round duration as the response and opening-kill time and winning side as the predictors (CT is the reference level).
 
-| Milestone | Due Date | Status |
+| Term | Estimate | Std. Error | t-stat | p-value |
+|---|---|---|---|---|
+| Intercept | 56.105 | 2.869 | 19.555 | < 0.0001 |
+| Opening kill (s) | 0.644 | 0.067 | 9.634 | < 0.0001 |
+| Winning side (T) | 13.722 | 2.860 | 4.797 | < 0.0001 |
+
+Model df: (2, 356) · Adjusted R²: 0.2386
+
+**Findings**
+
+- Controlling for winning side, each additional second until the opening kill is associated with a 0.644-second increase in active round duration.
+- Controlling for opening-kill time, rounds won by T last 13.722 seconds longer on average than rounds won by CT.
+- Together, the two predictors explain about 24% of the variation in active round duration.
+
+**Assumption checks**
+
+| Assumption | Status | Notes |
 |---|---|---|
-| Project Proposal | September 18, 2026 | Completed |
-| Descriptive Analysis | November 6, 2026 | In progress |
-| Final Project | December 4, 2026 | Upcoming |
-
-*The bar tracks elapsed calendar time, not the amount of work completed. It updates daily via GitHub Actions.*
+| Random sample | Partially met | Rounds were randomly selected within matches, but the matches may not have been randomly selected. |
+| Independent observations | Met | One round per match. |
+| Linearity (opening kill) | Met | No curvature in the residual plot. |
+| Normal residuals | Partially met | Residual histogram is slightly right-skewed. |
+| Equal variance | Partially met | Residual plot shows slight funneling. |
 
 ## Tools
 
@@ -67,7 +85,7 @@ Descriptive analysis includes:
 
 ## Limitations
 
-The original matches were not randomly sampled from all professional CS2 matches. Although one round was randomly selected per match, the results may not generalize to the entire professional CS2 population.
+The original matches were not randomly sampled from all professional CS2 matches. Although one round was randomly selected per match, the results may not generalize to the entire professional CS2 population. The model's residuals also show a slight right skew and slight funneling, so the normality and equal-variance assumptions are only partially met.
 
 ## Project Context
 
